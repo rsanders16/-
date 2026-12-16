@@ -1,0 +1,12 @@
+[commit]
+	gpgsign = true
+[tag]
+	gpgsign = true
+[user]
+	name = ~/ryan | rsanders16 llc
+	email = rsanders16@gmail.com
+	signingkey = /Volumes/-/.ssh/id_ed25519.pub
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	allowedSignersFile = /Volumes/-/.gitallowedsigners
