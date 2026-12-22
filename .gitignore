@@ -1,8 +1,15 @@
+!**/src/main/**/target/
+!**/src/test/**/target/
+!.idea/encodings.xml
+!.idea/saveactions_settings.xml
 .DS_Store
 .DocumentRevisions-V100/
 .Spotlight-V100/
 .TemporaryItems/
 .Trashes/
 .fseventsd/
+.idea/*
 .ssh/*
 a.out
+test-classes/
+test/

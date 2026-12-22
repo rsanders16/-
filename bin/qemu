@@ -1,0 +1,8 @@
+#! /bin/sh
+
+set -o errexit
+set -o nounset
+set -o pipefail
+set -o xtrace
+
+qemu-system-x86_64 -machine q35 -accel hvf -cpu Haswell -m 4G -smp 2 -hda disk.qcow2 -nographic -nic user,model=virtio-net-pci,hostfwd=tcp::2222-:22,hostfwd=tcp::80-:8080,hostfwd=tcp::443-:8443
