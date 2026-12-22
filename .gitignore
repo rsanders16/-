@@ -12,4 +12,10 @@
 .ssh/*
 a.out
 test-classes/
-test/
+apache-maven-3.10.3/
+onion-common/
+onion-fec/
+target/classes/log4j2.properties
+target/classes/resources/log4j2.properties
+target/maven-status/
+target/surefire-reports/

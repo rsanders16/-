@@ -25,6 +25,11 @@
             <version>2.26.1</version>
         </dependency>
         <dependency>
+            <groupId>com.github.freenet-mobile</groupId>
+            <artifactId>onion-fec</artifactId>
+            <version>0.0.rsanders16</version>
+        </dependency>
+        <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
             <version>4.13.2</version>
@@ -39,6 +44,8 @@
     </dependencies>
 
     <build>
+        <sourceDirectory>main</sourceDirectory>
+        <testSourceDirectory>test</testSourceDirectory>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

@@ -24,6 +24,10 @@
       <excludeFolder url="file://$MODULE_DIR$/.bash_profile" />
       <excludeFolder url="file://$MODULE_DIR$/.hushlogin" />
       <excludeFolder url="file://$MODULE_DIR$/.tmux.conf" />
+      <excludeFolder url="file://$MODULE_DIR$/onion-common" />
+      <excludeFolder url="file://$MODULE_DIR$/apache-maven-3.10.3" />
+      <excludeFolder url="file://$MODULE_DIR$/onion-fec" />
+      <excludeFolder url="file://$MODULE_DIR$/bin" />
     </content>
   </component>
 </module>
