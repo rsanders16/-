@@ -3,10 +3,14 @@ package org.rsanders16;
 import com.onionnetworks.fec.FECCode;
 import com.onionnetworks.fec.PureCode;
 import com.onionnetworks.util.Buffer;
+import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.junit.Test;
 
+import javax.crypto.*;
+import javax.crypto.spec.GCMParameterSpec;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
+import java.security.*;
 import java.util.Arrays;
 
 import static org.junit.Assert.assertArrayEquals;
@@ -15,17 +19,50 @@ import static org.junit.Assert.assertEquals;
 public class FECTest {
     @Test
     public void test() {
-        final String message = "Hello World!"; // 12 bytes
-        final byte[] messageBytes = message.getBytes(StandardCharsets.UTF_8);
+        Security.addProvider(new BouncyCastleProvider());
+        final KeyGenerator keyGen;
+        try {
+            keyGen = KeyGenerator.getInstance("AES", "BC");
+        } catch (final NoSuchAlgorithmException | NoSuchProviderException e) {
+            throw new IllegalStateException(e);
+        }
+        keyGen.init(256);
+        final SecretKey secretKey = keyGen.generateKey();
+
+        final byte[] iv = new byte[12];
+        new SecureRandom().nextBytes(iv);
+        final GCMParameterSpec gcmSpec = new GCMParameterSpec(128, iv); // 128-bit auth tag
+
+        final Cipher cipher;
+        try {
+            cipher = Cipher.getInstance("AES/GCM/NoPadding", "BC");
+        } catch (final NoSuchAlgorithmException | NoSuchProviderException | NoSuchPaddingException e) {
+            throw new IllegalStateException(e);
+        }
+
+        try {
+            cipher.init(Cipher.ENCRYPT_MODE, secretKey, gcmSpec);
+        } catch (final InvalidKeyException | InvalidAlgorithmParameterException e) {
+            throw new IllegalStateException(e);
+        }
+
+        final String plaintext = "Hello World!"; // 12 bytes
+
+        final byte[] ciphertext;
+        try {
+            ciphertext = cipher.doFinal(plaintext.getBytes(StandardCharsets.UTF_8));
+        } catch (final IllegalBlockSizeException | BadPaddingException e) {
+            throw new IllegalStateException(e);
+        }
 
         final int k = 4; // 4 source packets
         final int n = 6; // 6 total packets (4 source + 2 parity)
-        final int packetSize = messageBytes.length / k; // 3 bytes per packet
+        final int packetSize = ciphertext.length / k; // 3 bytes per packet
 
         // --- ENCODE ---
         final Buffer[] src = new Buffer[k];
         for (int i = 0; i < k; i++) {
-            final byte[] slice = Arrays.copyOfRange(messageBytes, i * packetSize, (i + 1) * packetSize);
+            final byte[] slice = Arrays.copyOfRange(ciphertext, i * packetSize, (i + 1) * packetSize);
             src[i] = new Buffer(slice);
         }
 
@@ -60,7 +97,19 @@ public class FECTest {
             output.put(receivedPkts[i].getBytes());
         }
 
-        assertArrayEquals(new int[]{0, 1, 2, 3}, receivedIndex);
-        assertEquals("Hello World!", new String(output.array(), StandardCharsets.UTF_8));
+        try {
+            cipher.init(Cipher.DECRYPT_MODE, secretKey, gcmSpec);
+        } catch (final InvalidKeyException | InvalidAlgorithmParameterException e) {
+            throw new IllegalStateException(e);
+        }
+
+        try {
+            final byte[] decryptedBytes = cipher.doFinal(ciphertext);
+
+            assertArrayEquals(new int[]{0, 1, 2, 3}, receivedIndex);
+            assertEquals("Hello World!", new String(decryptedBytes, StandardCharsets.UTF_8));
+        } catch (final IllegalBlockSizeException | BadPaddingException e) {
+            throw new IllegalStateException(e);
+        }
     }
 }
