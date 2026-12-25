@@ -104,7 +104,7 @@ public class FECTest {
         }
 
         try {
-            final byte[] decryptedBytes = cipher.doFinal(ciphertext);
+            final byte[] decryptedBytes = cipher.doFinal(output.array());
 
             assertArrayEquals(new int[]{0, 1, 2, 3}, receivedIndex);
             assertEquals("Hello World!", new String(decryptedBytes, StandardCharsets.UTF_8));
