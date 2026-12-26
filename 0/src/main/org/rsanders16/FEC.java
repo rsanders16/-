@@ -4,7 +4,6 @@ import com.onionnetworks.fec.FECCode;
 import com.onionnetworks.fec.PureCode;
 import com.onionnetworks.util.Buffer;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
-import org.junit.Test;
 
 import javax.crypto.*;
 import javax.crypto.spec.GCMParameterSpec;
@@ -13,12 +12,11 @@ import java.nio.charset.StandardCharsets;
 import java.security.*;
 import java.util.Arrays;
 
-import static org.junit.Assert.assertArrayEquals;
-import static org.junit.Assert.assertEquals;
+public class FEC {
+    public record TestResponse(int[] receivedIndex, String decryptedString) {
+    }
 
-public class FECTest {
-    @Test
-    public void test() {
+    public static TestResponse test(final String plainText) {
         Security.addProvider(new BouncyCastleProvider());
         final KeyGenerator keyGen;
         try {
@@ -46,11 +44,9 @@ public class FECTest {
             throw new IllegalStateException(e);
         }
 
-        final String plaintext = "Hello World!"; // 12 bytes
-
         final byte[] ciphertext;
         try {
-            ciphertext = cipher.doFinal(plaintext.getBytes(StandardCharsets.UTF_8));
+            ciphertext = cipher.doFinal(plainText.getBytes(StandardCharsets.UTF_8));
         } catch (final IllegalBlockSizeException | BadPaddingException e) {
             throw new IllegalStateException(e);
         }
@@ -106,8 +102,7 @@ public class FECTest {
         try {
             final byte[] decryptedBytes = cipher.doFinal(output.array());
 
-            assertArrayEquals(new int[]{0, 1, 2, 3}, receivedIndex);
-            assertEquals("Hello World!", new String(decryptedBytes, StandardCharsets.UTF_8));
+            return new TestResponse(receivedIndex, new String(decryptedBytes, StandardCharsets.UTF_8));
         } catch (final IllegalBlockSizeException | BadPaddingException e) {
             throw new IllegalStateException(e);
         }

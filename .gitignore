@@ -1,22 +1,28 @@
+# Compiled & Build Artifacts
+*.class
+a.out
+target/
+test-classes/
 !**/src/main/**/target/
 !**/src/test/**/target/
+
+# IDE (IntelliJ)
+*.iml
+.idea/
 !.idea/encodings.xml
 !.idea/saveactions_settings.xml
+
+# OS (macOS)
 .DS_Store
 .DocumentRevisions-V100/
 .Spotlight-V100/
 .TemporaryItems/
 .Trashes/
 .fseventsd/
+
+# Local Tools, Dependencies & Private Files
 .hledger.journal
-.idea/*
 .ssh/*
-a.out
-test-classes/
 apache-maven-3.10.3/
 onion-common/
 onion-fec/
-target/classes/log4j2.properties
-target/classes/resources/log4j2.properties
-target/maven-status/
-target/surefire-reports/
