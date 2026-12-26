@@ -8,6 +8,7 @@
 .TemporaryItems/
 .Trashes/
 .fseventsd/
+.hledger.journal
 .idea/*
 .ssh/*
 a.out
