@@ -1,0 +1,19 @@
+[user]
+	name = ~/ryan
+	email = rsanders16@gmail.com
+	signingkey = ~/.ssh/id_ed25519_github.pub
+
+[gpg]
+	format = ssh
+
+[gpg "ssh"]
+	allowedSignersFile = ~/.ssh/allowed_signers
+
+[commit]
+	gpgsign = true
+
+[tag]
+	gpgsign = true
+
+[core]
+	sshCommand = ssh -i ~/.ssh/id_ed25519_github -o IdentitiesOnly=yes
